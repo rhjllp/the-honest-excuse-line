@@ -1,14 +1,17 @@
 // The Honest Excuse — make.fun entry
-// Too-honest deadline excuse: version-file chaos every office worker recognises.
-// Writes the entry text to /output/entry.txt and verifies it round-trips.
+// The excuse for missing a deadline, honest in a way that is slightly too
+// honest to be safe: version-file chaos every office worker recognises,
+// ending on the dignity rather than a complaint. A boss might accept it;
+// that is exactly what makes it sting.
 
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 
-const entry = "Sorry \u2014 it was due Friday, but I spent Thursday making 'final_v2_REAL' and Friday discovering final_v1 was the one you'd approved. It's done now. So is my dignity.";
+const entry =
+  "Sorry — it was due Friday, but I spent Thursday making 'final_v2_REAL' and Friday discovering final_v1 was the one you'd approved. It's done now. So is my dignity.";
 
-// Gate: UTF-8 text of 1 to 280 characters.
-if (entry.length < 1 || entry.length > 280) {
-  throw new Error("Entry must be within 1-280 chars, got " + entry.length);
+// Gate: UTF-8 text of 1 to 280 characters, one line.
+if (entry.length < 1 || entry.length > 280 || entry.includes("\n")) {
+  throw new Error("Entry must be one line within 1-280 chars, got " + entry.length);
 }
 
 mkdirSync("/output", { recursive: true });
